@@ -191,6 +191,7 @@ export default function Home() {
   });
   const [activeTab, setActiveTab] = useState<Tab>("dashboard");
   const [selectedCsvFile, setSelectedCsvFile] = useState<File | null>(null);
+  const [telemetryUploadVersion, setTelemetryUploadVersion] = useState(0);
   const [telemetry, setTelemetry] = useState<TelemetryData | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [loadingTelemetry, setLoadingTelemetry] = useState(false);
@@ -256,6 +257,7 @@ export default function Home() {
     }
 
     setLoadError(null);
+    setTelemetryUploadVersion((version) => version + 1);
     setSelectedCsvFile(file);
     return null;
   }, []);
@@ -316,7 +318,7 @@ export default function Home() {
           loading={loadingTelemetry}
         />
 
-        <main className="mx-auto flex w-full max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto flex w-[96vw] max-w-[144rem] min-w-0 flex-col px-3 py-5 sm:px-5 sm:py-6 xl:px-8 xl:py-8">
           <Tabs activeTab={activeTab} onTabChange={handleTabChange} darkMode={darkMode} />
 
           {loadError && (
@@ -365,6 +367,7 @@ export default function Home() {
               </div>
             </div>
             <DataTableView
+              key={telemetryUploadVersion}
               telemetry={telemetry}
               filteredData={filteredData}
               searchTerm={searchTerm}
