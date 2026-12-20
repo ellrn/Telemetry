@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f7fb;
-  --foreground: #111827;
+  --background: #f3f5f7;
+  --foreground: #17202a;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border-soft: rgba(15, 23, 42, 0.1);
-  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --surface-muted: #edf0f3;
+  --border-soft: rgba(25, 37, 50, 0.12);
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.045);
 }
 
 @theme inline {
@@ -34,8 +34,8 @@ body {
 
 html.dark,
 html.dark body {
-  background: #101214;
-  color: #f4f4f5;
+  background: #101316;
+  color: #e8edf2;
 }
 
 button,
@@ -105,17 +105,17 @@ main {
 }
 
 .dark {
-  --background: #101214;
-  --foreground: #f4f4f5;
-  --surface: #15181d;
-  --surface-muted: #1d2128;
-  --border-soft: rgba(255, 255, 255, 0.1);
-  --shadow-soft: 0 18px 42px rgba(0, 0, 0, 0.22);
+  --background: #101316;
+  --foreground: #e8edf2;
+  --surface: #171b20;
+  --surface-muted: #1d2329;
+  --border-soft: rgba(194, 207, 220, 0.12);
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.18);
 }
 
 .dark body,
 .dark .bg-background {
-  background: linear-gradient(180deg, #101214 0%, #121519 46%, #0f1113 100%);
+  background: #101316;
 }
 
 .rounded-lg.border,
@@ -126,7 +126,19 @@ main {
 
 .rounded-lg.border:hover,
 .rounded-xl.border:hover {
-  border-color: rgba(248, 113, 113, 0.28);
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+input[type="range"] {
+  accent-color: #ef5b55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 table {

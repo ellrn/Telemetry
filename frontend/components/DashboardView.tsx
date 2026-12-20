@@ -6,7 +6,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
 } from "recharts";
 import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
@@ -53,16 +52,16 @@ function ChartCard({
 }) {
   return (
     <div
-      className={`w-full min-w-0 overflow-hidden rounded-lg border p-4 shadow-sm ${
+      className={`w-full min-w-0 overflow-hidden rounded-xl border p-5 shadow-sm ${
         darkMode
-          ? "border-white/10 bg-[#15181d]"
+          ? "border-white/10 bg-[#171b20]"
           : "border-zinc-200 bg-white"
       }`}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold">{title}</h3>
-          {subtitle && <p className="mt-1 text-xs text-zinc-500">{subtitle}</p>}
+          <h3 className="text-sm font-bold tracking-tight">{title}</h3>
+          {subtitle && <p className="mt-1 text-[0.7rem] font-medium text-zinc-500">{subtitle}</p>}
         </div>
         {actions}
       </div>
@@ -96,7 +95,7 @@ function TimelineControls({
 }) {
   const disabled = !sessionRange || !visibleTimeRange;
   const isFullSession = disabled || rangesEqual(sessionRange, visibleTimeRange);
-  const buttonClass = `flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-semibold transition ${
+  const buttonClass = `flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition ${
     darkMode
       ? "border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 disabled:text-zinc-600"
       : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
@@ -104,8 +103,8 @@ function TimelineControls({
 
   return (
     <div
-      className={`rounded-lg border p-4 ${
-        darkMode ? "border-white/10 bg-[#15181d]" : "border-zinc-200 bg-white"
+      className={`rounded-xl border p-4 ${
+        darkMode ? "border-white/10 bg-[#171b20]" : "border-zinc-200 bg-white"
       }`}
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -143,6 +142,10 @@ function TimelineControls({
         </div>
 
         <div className="min-w-0 flex-1">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-zinc-500">
+            <span>Session time window</span>
+            <span>{Math.round(visibleTimeRange ? visibleTimeRange[1] - visibleTimeRange[0] : 0)}s visible</span>
+          </div>
           <input
             type="range"
             className="h-2 w-full cursor-pointer accent-red-500 disabled:cursor-not-allowed disabled:opacity-50"
@@ -154,7 +157,7 @@ function TimelineControls({
             disabled={!canNavigate}
             aria-label="Scroll telemetry timeline"
           />
-          <div className="mt-2 flex items-center justify-between text-xs text-zinc-500">
+          <div className="mt-2 flex flex-col gap-1 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <span>
               View {formatAxisTime(visibleTimeRange?.[0])}–{formatAxisTime(visibleTimeRange?.[1])}
             </span>
@@ -171,8 +174,8 @@ function tooltipTheme(darkMode: boolean) {
     contentStyle: {
       backgroundColor: darkMode ? "#181b20" : "#ffffff",
       border: `1px solid ${darkMode ? "rgba(255,255,255,0.12)" : "#e4e4e7"}`,
-      borderRadius: 8,
-      boxShadow: "0 18px 40px rgba(0, 0, 0, 0.22)",
+      borderRadius: 10,
+      boxShadow: "0 16px 36px rgba(0, 0, 0, 0.24)",
       color: darkMode ? "#f4f4f5" : "#18181b",
     },
     labelStyle: { color: darkMode ? "#a1a1aa" : "#71717a", marginBottom: 8 },
@@ -895,13 +898,13 @@ export default function DashboardView({
         onZoomOut={() => zoomView(1.25)}
       />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,30rem),1fr))] gap-5">
 
         {speedColumn && speedRows.length > 0 && (
         <ChartCard title="Speed Trace" subtitle="km/h over session time" darkMode={darkMode} actions={chartActions}>
-          <div className="relative w-full min-w-0 overflow-hidden">
-          <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={speedRows} margin={{ top: 12, right: 18, bottom: 4, left: 2 }} syncId="telemetry">
+          <div className="relative h-[clamp(17.5rem,30vw,26rem)] w-full min-w-0 overflow-hidden">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={speedRows} margin={{ top: 14, right: 20, bottom: 6, left: 8 }} syncId="telemetry">
               <CartesianGrid
                 stroke={scales.grid}
                 vertical={false}
@@ -915,6 +918,7 @@ export default function DashboardView({
 
               <YAxis
                 {...axisProps}
+                label={{ value: "km/h", angle: -90, position: "insideLeft", fill: scales.axis, fontSize: 10 }}
                 tickFormatter={(value) => formatNumber(Number(value))}
               />
 
@@ -928,7 +932,7 @@ export default function DashboardView({
                 name="Speed"
                 stroke="#38bdf8"
                 fill="none"
-                strokeWidth={1.8}
+                strokeWidth={2.2}
                 dot={false}
                 connectNulls={false}
                 isAnimationActive={false}
@@ -942,9 +946,9 @@ export default function DashboardView({
 
         {rpmColumn && rpmRows.length > 0 && (
         <ChartCard title="Engine RPM" subtitle="Power delivery and shift windows" darkMode={darkMode} actions={chartActions}>
-          <div className="relative w-full min-w-0 overflow-hidden">
-          <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={rpmRows} margin={{ top: 12, right: 18, bottom: 4, left: 2 }} syncId="telemetry">
+          <div className="relative h-[clamp(17.5rem,30vw,26rem)] w-full min-w-0 overflow-hidden">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={rpmRows} margin={{ top: 14, right: 20, bottom: 6, left: 8 }} syncId="telemetry">
               <CartesianGrid
                 stroke={scales.grid}
                 vertical={false}
@@ -958,6 +962,7 @@ export default function DashboardView({
 
               <YAxis
                 {...axisProps}
+                label={{ value: "RPM", angle: -90, position: "insideLeft", fill: scales.axis, fontSize: 10 }}
                 tickFormatter={(value) => formatNumber(Number(value))}
               />
 
@@ -971,7 +976,7 @@ export default function DashboardView({
                 name="RPM"
                 stroke="#f97316"
                 fill="none"
-                strokeWidth={1.8}
+                strokeWidth={2.2}
                 dot={false}
                 connectNulls={false}
                 isAnimationActive={false}
@@ -985,64 +990,44 @@ export default function DashboardView({
       </div>
 
       {(throttleColumn || brakeColumn) && driverInputRows.length > 0 && (
-      <ChartCard title="Driver Inputs" subtitle="Throttle and brake correlation" darkMode={darkMode} actions={chartActions}>
-        <div className="relative w-full min-w-0 overflow-hidden">
-        <ResponsiveContainer width="100%" height={280}>
-          <LineChart data={driverInputRows} margin={{ top: 12, right: 18, bottom: 4, left: 2 }} syncId="telemetry">
-            <CartesianGrid
-              vertical={false}
-              stroke={scales.grid}
-              strokeDasharray="2 2"
-            />
-
-            <XAxis
-              dataKey="time"
-              {...timeAxisProps}
-            />
-
-            <YAxis
-              domain={[0, 100]}
-              {...axisProps}
-              tickFormatter={(value) => `${formatNumber(Number(value))}%`}
-            />
-
-            <Tooltip
-              {...chartTooltipProps}
-            />
-
-            <Legend iconType="plainline" wrapperStyle={{ fontSize: 12, paddingTop: 10 }} />
-
-            {throttleColumn && (
-            <Line
-              type="stepAfter"
-              dataKey="throttle"
-              name="Throttle"
-              stroke="#22c55e"
-              fill="none"
-              strokeWidth={1.8}
-              dot={false}
-              connectNulls={false}
-              isAnimationActive={false}
-              activeDot={{ r: 3.5, stroke: "#22c55e", strokeWidth: 1.5, fill: "transparent" }}
-            />
-            )}
-
-            {brakeColumn && (
-            <Line
-              type="stepAfter"
-              dataKey="brake"
-              name="Brake"
-              stroke="#ef4444"
-              fill="none"
-              strokeWidth={1.8}
-              dot={false}
-              connectNulls={false}
-              isAnimationActive={false}
-              activeDot={{ r: 3.5, stroke: "#ef4444", strokeWidth: 1.5, fill: "transparent" }}
-            />
-            )}
-          </LineChart>
-        </ResponsiveContainer>
+      <ChartCard title="Driver Inputs" subtitle="Synchronized pedal position · 0–100%" darkMode={darkMode} actions={chartActions}>
+        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,30rem),1fr))] gap-5">
+          {throttleColumn && (
+            <div className="min-w-0">
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-green-500">
+                <span className="h-2 w-2 rounded-full bg-green-500" /> Throttle
+              </div>
+              <div className="h-[clamp(12rem,20vw,18rem)] min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={driverInputRows} margin={{ top: 8, right: 12, bottom: 4, left: 2 }} syncId="telemetry">
+                  <CartesianGrid vertical={false} stroke={scales.grid} strokeDasharray="2 2" />
+                  <XAxis dataKey="time" {...timeAxisProps} />
+                  <YAxis domain={[0, 100]} {...axisProps} tickFormatter={(value) => `${formatNumber(Number(value))}%`} />
+                  <Tooltip {...chartTooltipProps} />
+                  <Line type="stepAfter" dataKey="throttle" name="Throttle" stroke="#22c55e" strokeWidth={2} dot={false} connectNulls={false} isAnimationActive={false} activeDot={{ r: 3.5, stroke: "#22c55e", strokeWidth: 1.5, fill: "transparent" }} />
+                </LineChart>
+              </ResponsiveContainer>
+              </div>
+            </div>
+          )}
+          {brakeColumn && (
+            <div className="min-w-0">
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-500">
+                <span className="h-2 w-2 rounded-full bg-red-500" /> Brake
+              </div>
+              <div className="h-[clamp(12rem,20vw,18rem)] min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={driverInputRows} margin={{ top: 8, right: 12, bottom: 4, left: 2 }} syncId="telemetry">
+                  <CartesianGrid vertical={false} stroke={scales.grid} strokeDasharray="2 2" />
+                  <XAxis dataKey="time" {...timeAxisProps} />
+                  <YAxis domain={[0, 100]} {...axisProps} tickFormatter={(value) => `${formatNumber(Number(value))}%`} />
+                  <Tooltip {...chartTooltipProps} />
+                  <Line type="stepAfter" dataKey="brake" name="Brake" stroke="#ef4444" strokeWidth={2} dot={false} connectNulls={false} isAnimationActive={false} activeDot={{ r: 3.5, stroke: "#ef4444", strokeWidth: 1.5, fill: "transparent" }} />
+                </LineChart>
+              </ResponsiveContainer>
+              </div>
+            </div>
+          )}
         </div>
       </ChartCard>
       )}
